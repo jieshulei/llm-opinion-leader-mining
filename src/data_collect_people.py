@@ -1,14 +1,10 @@
-"""
-Create and maintain the public-figure seed list.
+"""Create and maintain the public-figure seed list.
 
 Input:
     None by default. A future version may read a manually curated file.
 
 Output:
     data/people.csv with public-figure metadata.
-
-This file intentionally contains only a lightweight scaffold. Replace the seed
-data with a verified research sample before using it in the final project.
 """
 
 from __future__ import annotations
@@ -33,6 +29,13 @@ class PublicPerson:
     name: str
     category: str
     country: str
+    role: str
+    party: str
+    state: str
+    chamber: str
+    x_username: str
+    x_user_id: str
+    rss_url: str
     public_profile_url: str
     notes: str
 
@@ -42,34 +45,88 @@ def build_seed_people() -> list[PublicPerson]:
     Build a small starter list of public figures.
 
     Returns:
-        A list of PublicPerson records. These examples are placeholders and
-        should be verified and expanded before formal analysis.
+        A list of PublicPerson records. The RSS URLs are official or archived
+        public sources where available.
     """
 
     return [
         PublicPerson(
             person_id="person_001",
-            name="Alexandria Ocasio-Cortez",
-            category="us_public_official",
+            name="Donald Trump",
+            category="political_figure",
             country="United States",
-            public_profile_url="",
-            notes="TODO: Add verified official profile and platform handles.",
+            role="President of the United States",
+            party="Republican",
+            state="National",
+            chamber="Executive",
+            x_username="realDonaldTrump",
+            x_user_id="",
+            rss_url=(
+                "https://www.whitehouse.gov/briefings-statements/feed/;"
+                "https://www.whitehouse.gov/news/feed/"
+            ),
+            public_profile_url="https://www.whitehouse.gov/administration/donald-j-trump/",
+            notes="RSS source uses official White House briefings and statements.",
         ),
         PublicPerson(
             person_id="person_002",
-            name="Bernie Sanders",
-            category="us_public_official",
+            name="Joe Biden",
+            category="political_figure",
             country="United States",
-            public_profile_url="",
-            notes="TODO: Add verified official profile and platform handles.",
+            role="Former President of the United States",
+            party="Democratic",
+            state="Delaware",
+            chamber="Executive",
+            x_username="JoeBiden",
+            x_user_id="",
+            rss_url="https://bidenwhitehouse.archives.gov/briefing-room/feed/",
+            public_profile_url="https://joebiden.com/",
+            notes="RSS source uses the archived Biden White House briefing room.",
         ),
         PublicPerson(
             person_id="person_003",
-            name="Ted Cruz",
-            category="us_public_official",
+            name="Alexandria Ocasio-Cortez",
+            category="political_figure",
             country="United States",
-            public_profile_url="",
-            notes="TODO: Add verified official profile and platform handles.",
+            role="U.S. Representative",
+            party="Democratic",
+            state="New York",
+            chamber="House",
+            x_username="AOC",
+            x_user_id="",
+            rss_url="https://ocasio-cortez.house.gov/rss.xml",
+            public_profile_url="https://ocasio-cortez.house.gov/",
+            notes="RSS source uses the official House website feed.",
+        ),
+        PublicPerson(
+            person_id="person_004",
+            name="Bernie Sanders",
+            category="political_figure",
+            country="United States",
+            role="U.S. Senator",
+            party="Independent",
+            state="Vermont",
+            chamber="Senate",
+            x_username="BernieSanders",
+            x_user_id="",
+            rss_url="https://www.sanders.senate.gov/press-releases/feed/",
+            public_profile_url="https://www.sanders.senate.gov/",
+            notes="RSS source uses the official Senate press release feed.",
+        ),
+        PublicPerson(
+            person_id="person_005",
+            name="Ted Cruz",
+            category="political_figure",
+            country="United States",
+            role="U.S. Senator",
+            party="Republican",
+            state="Texas",
+            chamber="Senate",
+            x_username="tedcruz",
+            x_user_id="",
+            rss_url="",
+            public_profile_url="https://www.cruz.senate.gov/newsroom/press-releases",
+            notes="No stable RSS feed found; collector falls back to official website extraction and optional X API.",
         ),
     ]
 

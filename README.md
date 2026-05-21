@@ -59,12 +59,28 @@ python -m pip install -r requirements.txt
 
 ```powershell
 python .\src\data_collect_people.py
-python .\src\data_collect_posts.py
+python .\src\data_collect_posts.py --limit-per-person 5
 python .\src\data_clean.py
 python .\src\llm_analyze.py
 python .\src\visualization.py
 python .\src\report_generate.py
 streamlit run .\app\app.py
+```
+
+## X API 数据采集
+
+数据采集模块使用 X API v2 官方接口，不使用网页 scraping。首次运行前需要复制 `.env.example`：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+然后在 `.env` 中填写你自己的 `X_BEARER_TOKEN`。不要把 `.env` 上传到 GitHub。
+
+详细说明见：
+
+```text
+docs/data_collection_plan.md
 ```
 
 ## 数据文件约定
